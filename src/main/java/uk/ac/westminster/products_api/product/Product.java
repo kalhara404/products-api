@@ -5,7 +5,8 @@ public abstract class Product {
     private String name;
     private double price;
 
-    public Product() {}
+    public Product() {
+    }
 
     public Product(Long id, String name, double price) {
         this.id = id;
@@ -17,20 +18,24 @@ public abstract class Product {
         return price;
     }
 
-    public String getName() {return name;}
+    public String getName() {
+        return name;
+    }
 
     public Long getId() {
         return id;
     }
 
-    public void setPrice(double price){
-        this.price=price;
+    public void setPrice(double price) {
+        this.price = price;
     }
-    public void setName(String name){
-        this.name=name;
+
+    public void setName(String name) {
+        this.name = name;
     }
-    public void setId(long id){
-        this.id=id;
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public abstract String getsummary();

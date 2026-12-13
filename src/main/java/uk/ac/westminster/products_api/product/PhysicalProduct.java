@@ -9,11 +9,12 @@ public class PhysicalProduct extends Product implements Discountable {
     private double discountedPrice;
     private double capped;
 
-    public PhysicalProduct(){}
+    public PhysicalProduct() {
+    }
 
-    public PhysicalProduct(Long id, String name, double price,double weightKg,String dimensions){
-        this.weightKg=weightKg;
-        this.dimensions=dimensions;
+    public PhysicalProduct(Long id, String name, double price, double weightKg, String dimensions) {
+        this.weightKg = weightKg;
+        this.dimensions = dimensions;
     }
 
     public String getDimensions() {
@@ -26,8 +27,8 @@ public class PhysicalProduct extends Product implements Discountable {
 
     @Override //If a parent class has an abstract method,
     // the child class must override it if the child class is not abstract.
-    public String getsummary(){
-        return "physical"+ getName() + "weight"+getWeightKg();
+    public String getsummary() {
+        return "physical" + getName() + "weight" + getWeightKg();
     }
 
     @Override

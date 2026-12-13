@@ -11,8 +11,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/products")
 public class ProductController {
-    @Autowired
-    private ProductService productService;
+    //    @Autowired //constructor injection
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService; // with this it creat object when we run it
+    }
 
     @GetMapping("/products")
     public List<Product> getAllProducts() {
@@ -21,7 +25,7 @@ public class ProductController {
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
 
     @PostMapping("/products")
